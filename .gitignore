@@ -1,0 +1,23 @@
+# Secrets
+.env
+*.env
+Claude Code开发/server/config.json
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+
+# Archives
+*.zip
+*.rar
+*.7z
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local reference / generated assets
+ai-灵感库/
+效果图/

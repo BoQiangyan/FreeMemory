@@ -1,0 +1,13 @@
+# Sensitive configuration — never commit real keys
+server/config.json
+.env
+
+# Logs
+*.log
+
+# Node modules (if any are added later)
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db

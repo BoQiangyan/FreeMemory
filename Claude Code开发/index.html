@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>FreeMemory - 记录灵感，让 AI 帮你整理</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Main Content -->
+    <main class="home-page">
+      <!-- Logo & Brand -->
+      <div class="brand-section">
+        <div class="logo-icon">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <rect width="48" height="48" rx="12" fill="url(#logo-grad)"/>
+            <path d="M14 18C14 15.7909 15.7909 14 18 14H30C32.2091 14 34 15.7909 34 18V24L28 30H18C15.7909 30 14 28.2091 14 26V18Z" stroke="white" stroke-width="2" fill="none"/>
+            <circle cx="22" cy="22" r="2" fill="white"/>
+            <circle cx="28" cy="22" r="2" fill="white"/>
+            <circle cx="25" cy="27" r="2" fill="white"/>
+            <defs>
+              <linearGradient id="logo-grad" x1="0" y1="0" x2="48" y2="48">
+                <stop stop-color="#6366f1"/>
+                <stop offset="1" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1 class="app-name">FreeMemory</h1>
+        <p class="tagline">记录灵感，让 AI 帮你整理</p>
+      </div>
+
+      <!-- Inspiration Illustration -->
+      <div class="illustration">
+        <svg width="200" height="160" viewBox="0 0 200 160" fill="none">
+          <!-- Lightbulb body -->
+          <ellipse cx="100" cy="62" rx="36" ry="38" fill="url(#bulb-grad)" opacity="0.9"/>
+          <!-- Lightbulb base -->
+          <rect x="89" y="100" width="22" height="10" rx="3" fill="#6366f1" opacity="0.6"/>
+          <rect x="93" y="110" width="14" height="6" rx="2" fill="#6366f1" opacity="0.4"/>
+          <!-- Rays -->
+          <g stroke="#6366f1" stroke-width="2" stroke-linecap="round" opacity="0.3">
+            <line x1="100" y1="8" x2="100" y2="16"/>
+            <line x1="130" y1="22" x2="124" y2="28"/>
+            <line x1="142" y1="54" x2="134" y2="56"/>
+            <line x1="130" y1="86" x2="124" y2="80"/>
+            <line x1="70" y1="22" x2="76" y2="28"/>
+            <line x1="58" y1="54" x2="66" y2="56"/>
+            <line x1="70" y1="86" x2="76" y2="80"/>
+          </g>
+          <!-- Sparkle dots -->
+          <circle cx="148" cy="18" r="3" fill="#8b5cf6" opacity="0.4"/>
+          <circle cx="52" cy="38" r="2" fill="#a78bfa" opacity="0.4"/>
+          <circle cx="155" cy="70" r="2.5" fill="#6366f1" opacity="0.3"/>
+          <circle cx="48" cy="68" r="2" fill="#8b5cf6" opacity="0.35"/>
+          <defs>
+            <linearGradient id="bulb-grad" x1="64" y1="24" x2="136" y2="100">
+              <stop stop-color="#818cf8"/>
+              <stop offset="1" stop-color="#6366f1"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- Value Props -->
+      <div class="value-props">
+        <div class="prop-item">
+          <span class="prop-icon">💡</span>
+          <span class="prop-text">随时记录灵感</span>
+        </div>
+        <div class="prop-item">
+          <span class="prop-icon">🤖</span>
+          <span class="prop-text">AI 自动整理分析</span>
+        </div>
+        <div class="prop-item">
+          <span class="prop-icon">📋</span>
+          <span class="prop-text">一键复制方案</span>
+        </div>
+      </div>
+
+      <!-- CTA Section -->
+      <div class="cta-section">
+        <button class="btn-record" id="btnRecord" onclick="onRecordClick()">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 2C8.34315 2 7 3.34315 7 5V10C7 11.6569 8.34315 13 10 13C11.6569 13 13 11.6569 13 10V5C13 3.34315 11.6569 2 10 2Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            <path d="M5 9C5 11.7614 7.23858 14 10 14C12.7614 14 15 11.7614 15 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="10" y1="14" x2="10" y2="18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="7" y1="18" x2="13" y2="18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          记录灵感
+        </button>
+      </div>
+
+      <!-- Footer hint -->
+      <p class="footer-hint">
+        记录灵感，让 AI 帮你整理 ·
+        <a class="footer-link" href="javascript:showPrivacyView()">隐私说明</a>
+      </p>
+    </main>
+
+    <!-- Calendar View -->
+    <section class="calendar-page hidden" id="calendarPage">
+      <div class="calendar-header">
+        <button class="back-btn" onclick="showAllList()" aria-label="返回全部记录">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M12 4L6 10L12 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <h2 class="calendar-title">日历</h2>
+      </div>
+
+      <!-- Month navigation -->
+      <div class="month-nav">
+        <button class="month-nav-btn" onclick="prevMonth()" aria-label="上个月">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M11 4L6 9L11 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <span class="month-label" id="monthLabel">2026年6月</span>
+        <button class="month-nav-btn" onclick="nextMonth()" aria-label="下个月">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M7 4L12 9L7 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Calendar grid -->
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </section>
+
+    <!-- List View -->
+    <section class="list-page hidden" id="listPage">
+      <div class="list-header">
+        <button class="back-btn" onclick="showHomeView()" aria-label="返回首页">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M12 4L6 10L12 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <h2 class="list-title" id="listTitle">灵感库</h2>
+        <button class="btn-all-entries" onclick="showFavList()" id="listFavBtn">收藏</button>
+        <button class="btn-header-icon" onclick="showCalendarFromList()" id="listCalBtn" title="日历">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <rect x="2" y="3" width="14" height="13" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+            <line x1="6" y1="1" x2="6" y2="5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <line x1="12" y1="1" x2="12" y2="5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <rect x="2" y="7" width="14" height="2" rx="0.5" fill="currentColor" opacity="0.15"/>
+          </svg>
+        </button>
+        <button class="btn-header-icon" onclick="showSearchFromList()" id="listSearchBtn" title="搜索">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="13.5" y1="13.5" x2="18" y2="18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <span class="list-count" id="listCount"></span>
+      </div>
+
+      <!-- Filter bar -->
+      <div class="filter-bar" id="filterBar">
+        <div class="filter-row filter-category-row">
+          <span class="filter-chip active" data-category="全部" onclick="setCategoryFilter('全部')">全部</span>
+          <span class="filter-chip" data-category="产品想法" onclick="setCategoryFilter('产品想法')">产品想法</span>
+          <span class="filter-chip" data-category="内容创作" onclick="setCategoryFilter('内容创作')">内容创作</span>
+          <span class="filter-chip" data-category="技术方案" onclick="setCategoryFilter('技术方案')">技术方案</span>
+          <span class="filter-chip" data-category="生活观察" onclick="setCategoryFilter('生活观察')">生活观察</span>
+          <span class="filter-chip" data-category="未分类" onclick="setCategoryFilter('未分类')">未分类</span>
+        </div>
+        <div class="filter-row filter-status-row">
+          <span class="filter-chip active" data-status="全部" onclick="setStatusFilter('全部')">全部</span>
+          <span class="filter-chip" data-status="pending" onclick="setStatusFilter('pending')">待处理</span>
+          <span class="filter-chip" data-status="analyzing" onclick="setStatusFilter('analyzing')">分析中</span>
+          <span class="filter-chip" data-status="completed" onclick="setStatusFilter('completed')">已完成</span>
+          <span class="filter-chip" data-status="failed" onclick="setStatusFilter('failed')">失败</span>
+        </div>
+      </div>
+
+      <div class="list-content" id="listContent">
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="30" stroke="#d4d2e8" stroke-width="2" fill="#f0eeff"/>
+              <path d="M24 26C24 24.3431 25.3431 23 27 23H37C38.6569 23 40 24.3431 40 26V30L36 34H27C25.3431 34 24 32.6569 24 31V26Z" stroke="#a5a0d4" stroke-width="1.8" fill="none"/>
+              <circle cx="30" cy="28" r="1.5" fill="#a5a0d4"/>
+              <circle cx="34" cy="28" r="1.5" fill="#a5a0d4"/>
+              <circle cx="32" cy="33" r="1.5" fill="#a5a0d4"/>
+            </svg>
+          </div>
+          <p class="empty-title">还没有灵感</p>
+          <p class="empty-desc">先记录一句想法吧</p>
+        </div>
+
+        <!-- Card list container -->
+        <div class="card-list" id="cardList"></div>
+      </div>
+    </section>
+
+    <!-- Text Record View -->
+    <section class="record-page hidden" id="recordPage">
+      <div class="record-header">
+        <button class="back-btn" onclick="showHomeView()" aria-label="返回首页">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M12 4L6 10L12 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <h2 class="record-title">文字记录</h2>
+      </div>
+
+      <div class="record-body">
+        <textarea
+          class="record-textarea"
+          id="recordTextarea"
+          placeholder="写下你的灵感，一句话或一段都可以……"
+          rows="6"
+          oninput="onRecordInput()"
+        ></textarea>
+      </div>
+
+      <div class="record-actions">
+        <button class="btn-save" id="btnSave" onclick="onSaveRecord()" disabled>
+          保存灵感
+        </button>
+      </div>
+    </section>
+
+    <!-- Siri Simulation View -->
+    <section class="siri-page hidden" id="siriPage">
+      <div class="siri-header">
+        <button class="back-btn" onclick="showHomeView()" aria-label="返回首页">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M12 4L6 10L12 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <h2 class="siri-title">模拟 Siri 记录</h2>
+      </div>
+
+      <div class="siri-body">
+        <div class="siri-hint">
+          <p class="siri-hint-title">试试这样说：</p>
+          <p class="siri-hint-example">记录灵感，我今天想到一个帮助用户整理想法的产品</p>
+          <p class="siri-hint-example">保存想法：我想做一个公益游戏</p>
+          <p class="siri-hint-example">今日记录 我想开发一个情绪管理 App</p>
+          <p class="siri-hint-note">支持：记录灵感、保存想法、今日记录、记一下、帮我记录</p>
+        </div>
+
+        <textarea
+          class="siri-textarea"
+          id="siriTextarea"
+          placeholder="输入完整口令，例如：记录灵感，我今天想到……"
+          rows="4"
+          oninput="onSiriInput()"
+        ></textarea>
+      </div>
+
+      <div class="siri-actions">
+        <button class="btn-save" id="btnSiriSave" onclick="onSiriSave()" disabled>
+          保存灵感
+        </button>
+      </div>
+    </section>
+
+    <!-- Detail View -->
+    <section class="detail-page hidden" id="detailPage">
+      <div class="detail-header">
+        <button class="back-btn" onclick="goBackFromDetail()" aria-label="返回">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M12 4L6 10L12 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <h2 class="detail-title">灵感详情</h2>
+        <button class="btn-fav" id="btnFav" onclick="toggleFavorite()" title="收藏">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M9 2L11.3 6.8L16.5 7.5L12.7 11.2L13.6 16.5L9 14L4.4 16.5L5.3 11.2L1.5 7.5L6.7 6.8L9 2Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button class="btn-copy-all" id="btnCopyAll" onclick="copyAll()" title="复制全部">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <rect x="4" y="4" width="9" height="11" rx="1.5" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M3 12V3.5C3 2.67157 3.67157 2 4.5 2H11" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+          复制全部
+        </button>
+      </div>
+
+      <div class="detail-content" id="detailContent">
+        <!-- Not Found -->
+        <div class="detail-notfound" id="detailNotFound">
+          <div class="empty-icon">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="30" stroke="#fecaca" stroke-width="2" fill="#fef2f2"/>
+              <path d="M22 22L42 42M42 22L22 42" stroke="#f87171" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="empty-title">未找到这条灵感</p>
+          <p class="empty-desc">该记录可能已被删除，或 ID 无效</p>
+          <button class="btn-back-library" onclick="showListView()">返回灵感库</button>
+        </div>
+
+        <!-- Detail content (populated by JS) -->
+        <div class="detail-loaded" id="detailLoaded">
+          <!-- Meta info -->
+          <div class="detail-meta" id="detailMeta"></div>
+
+          <!-- Title -->
+          <h1 class="detail-item-title" id="detailItemTitle"></h1>
+
+          <!-- Tags -->
+          <div class="detail-tags" id="detailTags"></div>
+
+          <!-- Raw Content -->
+          <section class="detail-module">
+            <h3 class="detail-module-title">
+              原始灵感
+              <button class="btn-copy-module" onclick="copyModule('rawContent')" title="复制原始灵感">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                  <rect x="4" y="4" width="9" height="11" rx="1.5" stroke="currentColor" stroke-width="1.3"/>
+                  <path d="M3 12V3.5C3 2.67157 3.67157 2 4.5 2H11" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+                复制
+              </button>
+            </h3>
+            <div class="detail-module-body" id="detailRawContent"></div>
+          </section>
+
+          <!-- AI Summary -->
+          <section class="detail-module">
+            <h3 class="detail-module-title">
+              AI 摘要
+              <button class="btn-copy-module" onclick="copyModule('summary')" title="复制AI摘要">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                  <rect x="4" y="4" width="9" height="11" rx="1.5" stroke="currentColor" stroke-width="1.3"/>
+                  <path d="M3 12V3.5C3 2.67157 3.67157 2 4.5 2H11" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+                复制
+              </button>
+            </h3>
+            <div class="detail-module-body" id="detailSummary"></div>
+          </section>
+
+          <!-- AI Analysis -->
+          <section class="detail-module">
+            <h3 class="detail-module-title">
+              AI 分析
+              <button class="btn-copy-module" onclick="copyModule('analysis')" title="复制AI分析">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                  <rect x="4" y="4" width="9" height="11" rx="1.5" stroke="currentColor" stroke-width="1.3"/>
+                  <path d="M3 12V3.5C3 2.67157 3.67157 2 4.5 2H11" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+                复制
+              </button>
+            </h3>
+            <div class="detail-module-body" id="detailAnalysis"></div>
+          </section>
+
+          <!-- Error display for failed status -->
+          <div class="detail-error" id="detailError">
+            <p class="detail-error-text" id="detailErrorText"></p>
+            <button class="btn-retry" id="btnRetry" onclick="retryAnalysis()">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M2 8C2 4.68629 4.68629 2 8 2C10.4 2 12.4667 3.5 13.4 5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M14 8C14 11.3137 11.3137 14 8 14C5.6 14 3.53333 12.5 2.6 10.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <polygon points="13,2 14.5,6 10.5,6" fill="currentColor"/>
+              </svg>
+              重新分析
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy View -->
+    <section class="privacy-page hidden" id="privacyPage">
+      <div class="privacy-header">
+        <button class="back-btn" onclick="showHomeView()" aria-label="返回首页">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M12 4L6 10L12 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <h2 class="privacy-title">隐私说明</h2>
+      </div>
+
+      <div class="privacy-content">
+        <p class="privacy-text">
+          欢迎使用 FreeMemory Demo。以下是与隐私相关的说明：
+        </p>
+
+        <h3 class="privacy-section-title">数据存储</h3>
+        <p class="privacy-text">
+          灵感内容保存在当前浏览器的 localStorage 中。数据只会存储在您的设备上，不会自动上传到任何服务器或云端。
+        </p>
+
+        <h3 class="privacy-section-title">Mock 模式</h3>
+        <p class="privacy-text">
+          默认使用 Mock AI 分析模式。此模式下灵感内容不会发送到任何外部 AI 服务，所有分析在浏览器本地完成。
+        </p>
+
+        <h3 class="privacy-section-title">Real 模式</h3>
+        <p class="privacy-text">
+          如果您主动配置了 Real 模式，灵感内容会通过本地代理（localhost:3001）发送给您配置的 AI 服务进行分析。本地代理仅将内容转发给 AI 服务，不会在代理端存储。
+        </p>
+
+        <h3 class="privacy-section-title">API Key 安全</h3>
+        <p class="privacy-text">
+          API Key 保存在代理服务器的本地配置文件中，不会被写入前端页面代码。请不要将包含真实 API Key 的配置文件分享给他人或提交到代码仓库。
+        </p>
+
+        <h3 class="privacy-section-title">使用建议</h3>
+        <p class="privacy-text">
+          当前版本为技术 Demo。请不要输入真实姓名、身份证号、银行卡号、密码等敏感隐私内容作为测试灵感。
+        </p>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" id="bottomNav">
+      <button class="nav-item active" id="navHome" data-nav="home">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <path d="M3 10L11 3L19 10V19C19 19.5523 18.5523 20 18 20H14V14H8V20H4C3.44772 20 3 19.5523 3 19V10Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>首页</span>
+      </button>
+      <button class="nav-item nav-record-btn" id="navRecord" data-nav="record">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <circle cx="11" cy="11" r="9" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="11" y1="6" x2="11" y2="16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="6" y1="11" x2="16" y2="11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span>记录</span>
+      </button>
+      <button class="nav-item" id="navLibrary" data-nav="library">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <rect x="3" y="3" width="7" height="8" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="12" y="3" width="7" height="8" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="3" y="12" width="7" height="8" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="12" y="12" width="7" height="8" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <span>灵感库</span>
+      </button>
+    </nav>
+
+    <!-- Record Sheet Overlay -->
+    <div class="sheet-overlay hidden" id="sheetOverlay" onclick="closeRecordSheet()"></div>
+    <div class="record-sheet hidden" id="recordSheet">
+      <div class="sheet-handle"></div>
+      <p class="sheet-title">选择记录方式</p>
+      <button class="sheet-option" onclick="goSiriRecord()">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M10 2C8.34315 2 7 3.34315 7 5V10C7 11.6569 8.34315 13 10 13C11.6569 13 13 11.6569 13 10V5C13 3.34315 11.6569 2 10 2Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+          <path d="M5 9C5 11.7614 7.23858 14 10 14C12.7614 14 15 11.7614 15 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="10" y1="14" x2="10" y2="18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        模拟 Siri 记录
+      </button>
+      <button class="sheet-option" onclick="goTextRecord()">
+        <svg width="20" height="20" viewBox="0 0 18 18" fill="none">
+          <rect x="2" y="3" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/>
+          <line x1="5" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="5" y1="10" x2="10" y2="10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        文字记录
+      </button>
+      <button class="sheet-cancel" onclick="closeRecordSheet()">取消</button>
+    </div>
+
+    <!-- Search View -->
+    <section class="search-page hidden" id="searchPage">
+      <div class="search-header">
+        <button class="back-btn" onclick="goBackFromSearch()" aria-label="返回">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M12 4L6 10L12 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="search-input-wrap">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 16 16" fill="none">
+            <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="10.5" y1="10.5" x2="14" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <input type="text" class="search-input" id="searchInput" placeholder="搜索灵感" oninput="onSearchInput()" autocomplete="off" />
+          <button class="search-clear hidden" id="searchClear" onclick="clearSearchInput()" aria-label="清除">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <circle cx="7" cy="7" r="6" fill="#d1d5db"/>
+              <line x1="4.5" y1="4.5" x2="9.5" y2="9.5" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
+              <line x1="9.5" y1="4.5" x2="4.5" y2="9.5" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <button class="search-btn" id="searchBtn" onclick="doSearch()">搜索</button>
+      </div>
+
+      <div class="search-content" id="searchContent">
+        <div class="empty-state" id="searchEmptyAll">
+          <div class="empty-icon">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="30" stroke="#d4d2e8" stroke-width="2" fill="#f0eeff"/>
+              <path d="M24 26C24 24.3431 25.3431 23 27 23H37C38.6569 23 40 24.3431 40 26V30L36 34H27C25.3431 34 24 32.6569 24 31V26Z" stroke="#a5a0d4" stroke-width="1.8" fill="none"/>
+              <circle cx="30" cy="28" r="1.5" fill="#a5a0d4"/>
+              <circle cx="34" cy="28" r="1.5" fill="#a5a0d4"/>
+              <circle cx="32" cy="33" r="1.5" fill="#a5a0d4"/>
+            </svg>
+          </div>
+          <p class="empty-title">还没有灵感</p>
+          <p class="empty-desc">先记录一句想法吧</p>
+        </div>
+        <div class="search-recent" id="searchRecent">
+          <p class="search-recent-title">最近灵感</p>
+          <div class="search-results" id="searchRecentList"></div>
+        </div>
+        <div class="empty-state hidden" id="searchEmptyNoResult">
+          <p class="empty-title">没有找到相关灵感</p>
+          <p class="empty-desc">换个关键词试试看</p>
+        </div>
+        <div class="search-results hidden" id="searchResults"></div>
+      </div>
+    </section>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+      <span class="toast-text" id="toastText"></span>
+    </div>
+  </div>
+
+  <script>
+    // Default config (overridden by config.js if present)
+    var FREEMEMORY_CONFIG = { AI_MODE: 'mock', PROXY_URL: 'http://localhost:3001' };
+  </script>
+  <script src="config.js"></script>
+  <script src="inspiration-store.js"></script>
+  <script src="ai-analysis-service.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
